@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Engineering — Day 1 Notes</title>
+<style>
+:root{--ink:#172033;--muted:#596579;--line:#dce3ec;--accent:#2457a6;--soft:#eef4fc}
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 Arial,Helvetica,sans-serif;color:var(--ink);background:#f5f7fa}
+main{max-width:900px;margin:30px auto;padding:0 18px 45px}
+header{background:#142746;color:white;padding:28px;border-radius:14px;margin-bottom:18px}
+header p{color:#d5e1f2;margin:7px 0 0}h1{margin:0;font-size:2rem}
+section{background:white;border:1px solid var(--line);border-radius:12px;padding:21px;margin:15px 0}
+h2{font-size:1.3rem;margin:0 0 10px}h3{font-size:1.03rem;margin:17px 0 5px}
+p{margin:8px 0}ul,ol{padding-left:24px;margin:8px 0}li{margin:5px 0}
+.note{background:var(--soft);border-left:4px solid var(--accent);padding:11px 14px;border-radius:5px;margin:12px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:10px}
+.tile{border:1px solid var(--line);border-radius:8px;padding:12px}.tile strong{display:block;color:var(--accent)}
+table{width:100%;border-collapse:collapse;margin:10px 0}th,td{border:1px solid var(--line);padding:9px;text-align:left;vertical-align:top}th{background:#f1f4f8}
+.formula{font:1.08rem Georgia,serif;background:#f7f9fc;padding:12px;border-radius:7px;overflow-wrap:anywhere}
+.small{color:var(--muted);font-size:.9rem}footer{text-align:center;color:var(--muted);font-size:.85rem;padding:15px}
+@media print{body{background:white}main{margin:0;max-width:none}section,header{break-inside:avoid}}
+</style>
+</head>
+<body><main>
+<header><h1>AI Engineering — Day 1</h1><p>Core concepts: AI, machine learning, deep learning, neural networks, training and inference</p><p class="small">Study notes · Beginner foundations</p></header>
+
+<section><h2>1. What is Artificial Intelligence?</h2>
+<p><strong>Artificial Intelligence (AI)</strong> is the broad field of building computer systems that perform tasks that normally require aspects of human intelligence, such as recognizing patterns, understanding language, making predictions or generating content.</p>
+<div class="note"><strong>Key idea:</strong> AI is the broad umbrella. Machine learning and deep learning are approaches within AI.</div>
+<div class="grid">
+<div class="tile"><strong>Artificial Intelligence</strong>Broad field of intelligent computer systems.</div>
+<div class="tile"><strong>Machine Learning</strong>A subset of AI in which systems learn patterns from data.</div>
+<div class="tile"><strong>Deep Learning</strong>A subset of machine learning using neural networks with multiple layers.</div>
+<div class="tile"><strong>Generative AI</strong>AI that creates new content, such as text, images, audio or code.</div>
+</div>
+<p><strong>Large Language Models (LLMs)</strong> are deep-learning models trained to process and generate language. They are used in chatbots, coding assistants and document tools.</p></section>
+
+<section><h2>2. Traditional programming vs. machine learning</h2>
+<table><tr><th>Traditional programming</th><th>Machine learning</th></tr>
+<tr><td>A developer writes explicit rules and logic.</td><td>The system learns patterns from examples.</td></tr>
+<tr><td>Inputs + rules → outputs.</td><td>Training data + learning algorithm → trained model.</td></tr>
+<tr><td>Useful when rules can be clearly specified.</td><td>Useful when patterns are complex or difficult to encode manually.</td></tr></table>
+<p><strong>Example:</strong> A traditional program might use hand-written rules to identify spam. A machine-learning model can learn spam patterns from examples labelled as spam or not spam.</p></section>
+
+<section><h2>3. Main types of machine learning</h2>
+<h3>Supervised learning</h3><p>The model learns from labelled examples: each training input has a known target or correct answer.</p><p><em>Example:</em> Predicting a vehicle's resale price from historical vehicle data.</p>
+<h3>Unsupervised learning</h3><p>The model looks for structure or patterns in data that does not have supplied labels.</p><p><em>Example:</em> Grouping customers into clusters based on similar behaviour.</p>
+<h3>Reinforcement learning</h3><p>An agent learns through actions and feedback from an environment, often represented as rewards or penalties.</p><p><em>Example:</em> Training an agent to navigate a simulated environment.</p></section>
+
+<section><h2>4. What is a neural network?</h2>
+<p>A neural network is a machine-learning model made from connected computational units called <strong>neurons</strong>. The network learns by adjusting numerical parameters, especially weights and biases.</p>
+<p>A simple neural network is often described using three layer types:</p>
+<ol><li><strong>Input layer:</strong> receives the input values or features.</li><li><strong>Hidden layer(s):</strong> transform the information and learn useful patterns.</li><li><strong>Output layer:</strong> produces the model's prediction or result.</li></ol>
+<div class="note">A “neuron” is a mathematical computation, not a biological neuron. A network can have one or many hidden layers.</div>
+<h3>Weights and biases</h3><ul><li><strong>Weight:</strong> a learned number that controls how strongly an input contributes to a neuron's calculation.</li><li><strong>Bias:</strong> an additional learned value that shifts the calculation.</li><li><strong>Parameter:</strong> a value the model learns during training. Weights and biases are parameters.</li></ul></section>
+
+<section><h2>5. How does a model learn?</h2>
+<p>During training, the model makes predictions, compares them with target answers and adjusts its parameters to reduce error.</p>
+<ol><li>Provide training data to the model.</li><li>The model calculates a prediction.</li><li>A loss function measures how far the prediction is from the target.</li><li>An optimization process adjusts the model's parameters.</li><li>Repeat across many examples and training iterations.</li></ol>
+<div class="formula">Training data → Model prediction → Loss calculation → Parameter update → Repeat</div>
+<p><strong>Loss</strong> is a numerical measure of prediction error. The training objective is generally to minimize loss, although the exact objective depends on the task.</p></section>
+
+<section><h2>6. Training vs. inference</h2>
+<table><tr><th>Training</th><th>Inference</th></tr>
+<tr><td>The model learns from data.</td><td>The trained model is used to produce outputs.</td></tr>
+<tr><td>Parameters are updated.</td><td>Parameters are normally fixed.</td></tr>
+<tr><td>Can require repeated passes over data.</td><td>Runs when a prediction or response is requested.</td></tr>
+<tr><td>Often computationally intensive.</td><td>Latency and throughput are important.</td></tr></table>
+<p><strong>Example:</strong> Training a model to recognize objects in images is the learning phase. Supplying a new image and asking the trained model to identify objects is inference.</p></section>
+
+<section><h2>7. Why AI needs computing power</h2>
+<p>Modern neural networks can contain millions or billions of parameters. Processing them involves large numbers of mathematical operations and moving data between memory and processors.</p>
+<ul><li><strong>CPU:</strong> a general-purpose processor, useful for many tasks and smaller inference workloads.</li><li><strong>GPU:</strong> performs many similar calculations in parallel, making it valuable for neural-network workloads.</li><li><strong>RAM / system memory:</strong> stores data and programs while they are being used.</li><li><strong>VRAM / GPU memory:</strong> stores data and model parameters accessible to the GPU.</li><li><strong>Memory bandwidth:</strong> how quickly data can be transferred to and from memory.</li></ul>
+<h3>Simple model-size calculation</h3>
+<p>Suppose a model has 7 billion parameters and each parameter is stored using 32-bit floating-point values (4 bytes).</p>
+<div class="formula">7,000,000,000 × 4 bytes = 28,000,000,000 bytes ≈ 28 GB</div>
+<p class="small">This is only approximate parameter storage. Actual memory requirements can be higher because of activations, temporary buffers, runtime overhead and other data.</p>
+<div class="note"><strong>Engineering connection:</strong> AI performance is not only about processor speed. Data movement, memory capacity, memory bandwidth, numerical precision and software optimization also matter.</div></section>
+
+<section><h2>8. Key vocabulary</h2>
+<table><tr><th>Term</th><th>Meaning</th></tr>
+<tr><td>Dataset</td><td>A collection of data used for training, validation or testing.</td></tr>
+<tr><td>Feature</td><td>An input variable or piece of information used by a model.</td></tr>
+<tr><td>Label / target</td><td>The expected answer in a supervised-learning example.</td></tr>
+<tr><td>Model</td><td>The learned mathematical system that maps inputs to outputs.</td></tr>
+<tr><td>Parameter</td><td>A learned value, such as a weight or bias.</td></tr>
+<tr><td>Loss</td><td>A numerical measure of model error.</td></tr>
+<tr><td>Epoch</td><td>One complete pass through the training dataset.</td></tr>
+<tr><td>Inference</td><td>Using a trained model to produce a result.</td></tr>
+<tr><td>Latency</td><td>The time taken to produce a response or result.</td></tr>
+<tr><td>Throughput</td><td>The amount of work or number of requests processed per unit of time.</td></tr></table></section>
+
+<section><h2>9. Day 1 recap</h2>
+<ul><li>AI is the broad field; machine learning is one approach within AI.</li><li>Deep learning uses neural networks with multiple layers.</li><li>Generative AI creates content; LLMs specialize in language-related tasks.</li><li>Machine learning can use supervised, unsupervised or reinforcement learning.</li><li>Neural networks learn by adjusting weights and biases.</li><li>Training changes model parameters; inference uses the trained model.</li><li>Large models need substantial compute and memory resources.</li></ul></section>
+
+<section><h2>10. Review questions</h2>
+<ol><li>How is machine learning different from traditional rule-based programming?</li><li>What is the relationship between AI, machine learning and deep learning?</li><li>What is the difference between supervised and unsupervised learning?</li><li>What are weights and biases in a neural network?</li><li>What is the difference between training and inference?</li><li>Why are GPUs useful for many deep-learning workloads?</li><li>Approximately how much memory is needed to store 7 billion FP32 parameters?</li></ol>
+<p class="small">Try answering these from memory before checking the sections above.</p></section>
+<footer>AI Engineering Foundations · Day 1 · Personal study notes</footer>
+</main></body></html>
